@@ -13,7 +13,6 @@ A high-performance, asynchronous REST & WebSocket API built with **FastAPI**, **
 * **Sliding Window Rate Limiting**: Redis-backed rate limiter enforcing request bounds per user.
 * **Structured Logging & Metrics**: `structlog` setup providing structured JSON output and user-level usage analytics (`GET /stats/me`).
 * **Containerized Stack**: Multi-service `docker-compose` setup hosting app, PostgreSQL, Redis, Celery worker, and Flower.
-* **Automated CI/CD**: GitHub Actions workflow testing on Python 3.11 with SQLite/Redis and publishing production builds to Docker Hub.
 
 ---
 
