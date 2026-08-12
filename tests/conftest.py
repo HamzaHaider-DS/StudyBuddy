@@ -74,6 +74,9 @@ def mock_external_dependencies(monkeypatch):
     async def fake_rate_limit(user_id, *, limit=None):
         return None
 
+    async def fake_generate_title(*args, **kwargs):
+        return None
+
     class FakeTaskResult:
         def __init__(self, task_id: str):
             self.id = task_id
@@ -85,6 +88,7 @@ def mock_external_dependencies(monkeypatch):
     monkeypatch.setattr("app.routers.chat.get_chat_completion_stream", fake_llm_stream)
     monkeypatch.setattr("app.core.rate_limiter.enforce_rate_limit_for_user", fake_rate_limit)
     monkeypatch.setattr("app.routers.export.export_chat_session_task.delay", fake_delay)
+    monkeypatch.setattr("app.routers.chat.generate_session_title_task", fake_generate_title)
     monkeypatch.setattr(
         "app.core.rate_limiter.redis_client",
         SimpleNamespace(incr=lambda *args, **kwargs: None, expire=lambda *args, **kwargs: None),
