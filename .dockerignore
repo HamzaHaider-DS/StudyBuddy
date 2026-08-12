@@ -1,0 +1,32 @@
+# Git and editor metadata
+.git
+.gitignore
+.vscode/
+.idea/
+
+# Virtual environments and local env files
+.venv/
+venv/
+myenv/
+.env
+.env.*
+!.env.docker
+
+# Python caches and test artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+
+# Project docs and test files that are not needed in image
+README.md
+tests/
